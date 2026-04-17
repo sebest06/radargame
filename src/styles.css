@@ -1,0 +1,111 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #000;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    background: url("./public/fondo.png") no-repeat center center;
+    background-size: cover;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.header {
+    background-color: #007731;
+    color: black;
+    padding: 20px;
+}
+
+.radar {
+    position: relative;
+    width: 800px;
+    height: 800px;
+    margin: auto;
+    border-radius: 50%;
+    border: 2px solid #00ff00;
+    background: radial-gradient(circle, #001a0055, #000);
+    overflow: hidden;
+}
+
+/* radar beam */
+.beam {
+    position: absolute;
+    width: 50%;
+    height: 2px;
+    top: 50%;
+    left: 50%;
+    transform-origin: left center;
+}
+
+.core {
+    background: #00ff00;
+}
+
+.glow {
+    background: rgba(0, 255, 0, 0.2);
+    height: 40px;
+    filter: blur(8px);
+}
+
+/* objetos */
+.object {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.object:hover {
+    transform: translate(-50%, -50%) scale(1.3);
+}
+
+.plane {
+    font-size: 1.5em;
+}
+
+.clutter {
+    font-size: 1.5em;
+}
+
+.clicked {
+    opacity: 0.2;
+}
+
+/* efectos */
+.effect {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-weight: bold;
+    animation: floatUp 0.8s ease-out forwards;
+}
+
+.good {
+    color: lime;
+}
+
+.bad {
+    color: red;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -80px);
+    }
+}
